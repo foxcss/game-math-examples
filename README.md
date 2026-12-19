@@ -1,6 +1,6 @@
 # Game math you can run offline
 
-Three small calculations for planning a portal, sizing a smelting line and choosing a money route. Each example uses Python 3.8+ and the standard library. [Download the examples](https://github.com/foxcss/game-math-examples/archive/refs/heads/main.zip), unzip and run the commands inside the extracted folder.
+Four calculations for portal coordinates, smelting lines, money routes and timed races. Each example uses Python 3.8+ and the standard library. [Download the examples](https://github.com/foxcss/game-math-examples/archive/refs/heads/main.zip), unzip and run the commands inside the extracted folder.
 
 ## Minecraft · Where does a negative coordinate land?
 
@@ -55,10 +55,27 @@ Use `--a` and `--b` with gross payout, expenses and total minutes per trip, in t
 
 [Compare your own money routes in ViceGuide](https://viceguide-4np.pages.dev/money-calculator/)
 
+## Sim racing · Is a 55 L tank enough for 30 minutes?
+
+```sh
+python3 test_stint.py
+```
+
+With one reserve lap and a burn of 2.6 L per lap, the answer can change in a single second.
+
+| Leader pace | Race laps | Fuel with reserve | With 55 L on board |
+| --- | ---: | ---: | ---: |
+| 90 s | 20 | 54.6 L | 0.4 L spare |
+| 89 s | 21 | 57.2 L | 2.2 L short |
+
+At 89 seconds the leader crosses the line at 29:40 and starts another lap. This model ends at the first crossing at or after expiry. Add any required extra lap or formation fuel separately. It assumes constant burn and no time lost in the pits. If you start full and cannot refuel, 55 / 22 = 2.50 L per lap is the largest average burn that preserves the reserve at the quicker pace.
+
+[Compare both 55 L scenarios in Stintbay](https://stintbay-guide.pages.dev/#30,89,2.6,1,55~30,90,2.6,1,55) or edit the pace range in [the offline worksheet](test_stint.py). The worksheet uses exact fractions before rounding fuel up to a tenth of a litre.
+
 ## Check the examples
 
 ```sh
 python3 -m unittest -v
 ```
 
-I maintain the linked GameAtlas and ViceGuide tools. The Python examples run entirely offline.
+I maintain the linked GameAtlas, ViceGuide and Stintbay tools. The Python examples run entirely offline.
